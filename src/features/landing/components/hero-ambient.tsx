@@ -5,6 +5,46 @@ import { useEffect, useRef, useState } from "react";
 import "./hero-ambient.css";
 
 const MIN_VISIBLE_RATIO = 0.1;
+const COMET_LANES = ["upper", "middle", "lower"] as const;
+const STAR_TILE_COLUMNS = 10;
+const STAR_CELL_PERCENT = 100 / STAR_TILE_COLUMNS;
+const STAR_TILES = ["first", "second"] as const;
+const STARS = createStars();
+
+function createStars() {
+  let seed = 2719;
+
+  function random() {
+    seed = (Math.imul(seed, 1_664_525) + 1_013_904_223) >>> 0;
+    return seed / 2 ** 32;
+  }
+
+  return Array.from({ length: STAR_TILE_COLUMNS ** 2 }, (_, index) => {
+    const column = index % STAR_TILE_COLUMNS;
+    const row = Math.floor(index / STAR_TILE_COLUMNS);
+    return {
+      id: index,
+      left: `${((column + random()) * STAR_CELL_PERCENT).toFixed(2)}%`,
+      top: `${((row + random()) * STAR_CELL_PERCENT).toFixed(2)}%`,
+      width: Number((0.7 + random() * 1.1).toFixed(2)),
+      opacity: Number((0.35 + random() * 0.5).toFixed(2)),
+    };
+  });
+}
+
+function HeroStarField() {
+  return (
+    <span className="hero-ambient-stars">
+      <span className="hero-ambient-star-track">
+        {STAR_TILES.map((tile) => (
+          <span className="hero-ambient-star-tile" key={tile}>
+            {STARS.map(({ id, ...style }) => <span className="hero-ambient-star" key={id} style={style} />)}
+          </span>
+        ))}
+      </span>
+    </span>
+  );
+}
 
 function useHeroVisibility() {
   const layer = useRef<HTMLDivElement>(null);
@@ -41,8 +81,8 @@ export function HeroAmbient() {
   return (
     <>
       <div className="hero-ambient" ref={layer} aria-hidden="true" data-playing={visible && !paused}>
-        <span className="hero-ambient-satellite" />
-        <span className="hero-ambient-meteor" />
+        <HeroStarField />
+        {COMET_LANES.map((lane) => <span className="hero-ambient-comet" data-lane={lane} key={lane} />)}
       </div>
       <button
         className="hero-ambient-toggle"

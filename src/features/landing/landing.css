@@ -123,6 +123,26 @@
     }
   }
 }
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  :is(.section-heading, .mission-card)[data-mobile-revealed] {
+    animation: mobile-section-arrival .78s var(--ease-out) both;
+  }
+
+  .station-lounge[data-mobile-revealed] img {
+    animation: mobile-lounge-arrival 1s var(--ease-out) both;
+  }
+}
+
+@keyframes mobile-section-arrival {
+  from { transform: translateY(1.5rem); opacity: .75; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes mobile-lounge-arrival {
+  from { transform: scale(1.12); }
+  to { transform: scale(1); }
+}
+
 @keyframes scene-glide {
   from { transform: translateY(2.5%) scale(1.08); }
   to { transform: translateY(-2.5%) scale(1.08); }

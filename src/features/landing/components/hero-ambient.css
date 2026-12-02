@@ -6,41 +6,70 @@
   pointer-events: none;
 }
 
-.hero-ambient-satellite {
-  --satellite-drift: 24vw;
+.hero-ambient-stars {
   position: absolute;
-  top: 21%;
-  left: 58%;
-  width: 15px;
-  height: 4px;
-  border-radius: 1px;
-  background: linear-gradient(90deg, #a3b9da67 0 37%, transparent 37% 63%, #a3b9da67 63% 100%);
-  animation: hero-satellite-drift 24s ease-in-out infinite alternate;
+  inset: 0;
+  mask-image: linear-gradient(#000 9%, #000c 62%, #0005 100%);
 }
 
-.hero-ambient-satellite::after {
-  content: "";
+.hero-ambient-star-track {
   position: absolute;
-  inset: -1px 5px;
-  border-radius: 50%;
-  background: #f2dbac;
-  box-shadow: 0 0 11px 2px #e4c89958;
+  inset: 0;
+  display: flex;
+  animation: hero-starfield-drift 82s linear infinite;
 }
 
-.hero-ambient-meteor {
-  --meteor-drift: 19vw;
+.hero-ambient-star-tile {
+  position: relative;
+  flex: 0 0 100%;
+}
+
+.hero-ambient-star {
   position: absolute;
-  top: 27%;
-  left: 74%;
-  width: 42px;
-  height: 1px;
+  aspect-ratio: 1;
   border-radius: 50%;
-  background: linear-gradient(90deg, transparent, #9bc2ed57 78%, #f0f6ff);
+  background: #c9ddf8;
+}
+
+.hero-ambient-star:nth-child(7n) { background: #f3dfbf; }
+
+.hero-ambient-comet {
+  --comet-drift: 26vw;
+  --comet-drop: 6vh;
+  --comet-angle: 15deg;
+  --comet-delay: -3s;
+  position: absolute;
+  top: 18%;
+  left: 51%;
+  width: 48px;
+  height: 2px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent, #9bc2ed55 73%, #f0f6ff);
   transform-origin: right center;
-  animation: hero-meteor-drift 24s linear -5s infinite;
+  animation: hero-comet-drift 24s linear var(--comet-delay) infinite;
 }
 
-.hero-ambient[data-playing="false"] :is(.hero-ambient-satellite, .hero-ambient-meteor) {
+.hero-ambient-comet[data-lane="middle"] {
+  --comet-delay: -11s;
+  --comet-drift: 33vw;
+  --comet-drop: 4vh;
+  --comet-angle: 8deg;
+  top: 31%;
+  left: 26%;
+  width: 36px;
+}
+
+.hero-ambient-comet[data-lane="lower"] {
+  --comet-delay: -19s;
+  --comet-drift: 23vw;
+  --comet-drop: 9vh;
+  --comet-angle: 24deg;
+  top: 42%;
+  left: 68%;
+  width: 52px;
+}
+
+.hero-ambient[data-playing="false"] :is(.hero-ambient-star-track, .hero-ambient-comet) {
   animation-play-state: paused;
 }
 
@@ -65,32 +94,38 @@
   color: var(--accent);
 }
 
-@keyframes hero-satellite-drift {
-  from { transform: translate3d(0, 1.1rem, 0) rotate(-12deg); opacity: .58; }
-  52% { opacity: .94; }
-  to { transform: translate3d(var(--satellite-drift), -1rem, 0) rotate(5deg); opacity: .68; }
+@keyframes hero-starfield-drift {
+  to { transform: translate3d(-100%, 0, 0); }
 }
 
-@keyframes hero-meteor-drift {
-  0% { transform: translate3d(0, 0, 0) rotate(23deg); opacity: 0; }
-  5% { opacity: .6; }
-  22% { transform: translate3d(var(--meteor-drift), 2rem, 0) rotate(23deg); opacity: 0; }
-  100% { transform: translate3d(var(--meteor-drift), 2rem, 0) rotate(23deg); opacity: 0; }
+@keyframes hero-comet-drift {
+  0% { transform: translate3d(0, 0, 0) rotate(var(--comet-angle)); opacity: 0; }
+  8%, 34% { opacity: .72; }
+  45%, 100% {
+    transform: translate3d(var(--comet-drift), var(--comet-drop), 0) rotate(var(--comet-angle));
+    opacity: 0;
+  }
 }
 
 @media (max-width: 767px) {
-  .hero-ambient-satellite {
-    --satellite-drift: 31vw;
-    top: 23%;
-    left: 53%;
-    scale: .78;
+  .hero-ambient-star-track { animation-duration: 54s; }
+
+  .hero-ambient-comet {
+    --comet-drop: 4vh;
+    width: 31px;
   }
 
-  .hero-ambient-meteor {
-    --meteor-drift: 28vw;
-    top: 20%;
-    left: 63%;
+  .hero-ambient-comet[data-lane="middle"] {
+    top: 22%;
+    left: 18%;
     width: 28px;
+  }
+
+  .hero-ambient-comet[data-lane="lower"] {
+    --comet-drop: 4vh;
+    top: 33%;
+    left: 66%;
+    width: 35px;
   }
 
   .hero-ambient-toggle {

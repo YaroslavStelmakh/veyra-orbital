@@ -4,6 +4,7 @@ import { ArrowUpRight, Plus } from "lucide-react";
 import { Brand } from "@/shared/ui/brand";
 import { CabinExplorer } from "@/features/cabin-explorer/components/cabin-explorer";
 import { Hero } from "./hero";
+import { LandingScrollMotion } from "./landing-scroll-motion";
 import { Journey } from "@/features/journey/components/journey";
 import { SiteHeader } from "./site-header";
 import { CABINS } from "@/shared/config/mission-catalog";
@@ -14,19 +15,19 @@ export function LandingPage() {
   return (
     <>
       <SiteHeader />
-      <main id="main-content">
+      <LandingScrollMotion>
         <Hero />
         <Journey />
         <section className="section station" id="station" aria-labelledby="station-title">
           <div className="shell">
-            <div className="section-heading split-heading">
+            <div className="section-heading split-heading" data-mobile-reveal>
               <div>
                 <p className="eyebrow">The station</p>
                 <h2 className="display-heading" id="station-title">A room with <em>a planet.</em></h2>
               </div>
               <p>Drift into the observation lounge for sunrise, join a guided microgravity session or spend a quiet morning at your own window.</p>
             </div>
-            <figure className="station-lounge">
+            <figure className="station-lounge" data-mobile-reveal>
               <Image src={LANDING_MEDIA.lounge} alt="An amber-lit lounge overlooking Earth through wide orbital station windows" fill quality={85} sizes="(max-width: 1400px) 92vw, 1280px" />
               <figcaption>Shared observation lounge</figcaption>
             </figure>
@@ -35,14 +36,14 @@ export function LandingPage() {
         </section>
         <section className="section missions" id="missions" aria-labelledby="missions-title">
           <div className="shell">
-            <div className="section-heading">
+            <div className="section-heading" data-mobile-reveal>
               <p className="eyebrow">2031 missions</p>
               <h2 className="display-heading" id="missions-title">Choose <em>your orbit.</em></h2>
               <p>Every mission includes seven days in orbit, pre-flight training, meals and your return to Earth.</p>
             </div>
             <div className="mission-grid">
               {CABINS.map((cabin) => (
-                <article className="mission-card" key={cabin.id}>
+                <article className="mission-card" data-mobile-reveal key={cabin.id}>
                   <p className="eyebrow">{cabin.tier}</p>
                   <h3>{cabin.name}</h3>
                   <p className="mission-price">From <strong>{cabin.price}</strong> <span>USD per guest</span></p>
@@ -57,7 +58,7 @@ export function LandingPage() {
         </section>
         <section className="section faq" id="faq" aria-labelledby="faq-title">
           <div className="shell faq-layout">
-            <div className="section-heading">
+            <div className="section-heading" data-mobile-reveal>
               <p className="eyebrow">FAQ</p>
               <h2 className="display-heading" id="faq-title">Before <em>you go.</em></h2>
             </div>
@@ -78,7 +79,7 @@ export function LandingPage() {
             <Link className="button button-primary" href={reservationHref()} prefetch={false}>Reserve a seat <ArrowUpRight size={17} aria-hidden="true" /></Link>
           </div>
         </section>
-      </main>
+      </LandingScrollMotion>
       <footer className="footer">
         <div className="shell footer-inner">
           <Brand />

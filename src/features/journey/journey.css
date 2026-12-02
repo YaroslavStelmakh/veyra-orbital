@@ -61,3 +61,26 @@
   .journey-chapter { min-height: clamp(21rem, 82vw, 34rem); }
   .journey-copy { padding-block: 2rem; }
 }
+
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .journey-still[data-mobile-revealed] img {
+    animation: mobile-journey-camera 1.15s var(--ease-out) both;
+  }
+
+  .journey-copy[data-mobile-revealed] > * {
+    animation: mobile-journey-caption .72s var(--ease-out) var(--caption-delay, 0s) both;
+  }
+
+  .journey-copy h3 { --caption-delay: .09s; }
+  .journey-copy > p:last-child { --caption-delay: .18s; }
+}
+
+@keyframes mobile-journey-camera {
+  from { transform: translateY(3%) scale(1.17); }
+  to { transform: translateY(0) scale(1); }
+}
+
+@keyframes mobile-journey-caption {
+  from { transform: translateY(1.4rem); opacity: .72; }
+  to { transform: translateY(0); opacity: 1; }
+}

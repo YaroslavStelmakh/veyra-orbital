@@ -10,7 +10,7 @@ export function Journey() {
 
   return (
     <section id="journey" aria-labelledby="journey-title" className="journey">
-      <div className="section-heading shell">
+      <div className="section-heading shell" data-mobile-reveal>
         <p className="eyebrow">The journey</p>
         <h2 id="journey-title" className="display-heading">From liftoff <em>to landing.</em></h2>
       </div>
@@ -32,10 +32,10 @@ export function Journey() {
         <div className="journey-chapters">
           {JOURNEY.map((chapter, index) => (
             <article id={`phase-${chapter.id}`} key={chapter.id} className="journey-chapter" ref={(element) => { chapters.current[index] = element; }}>
-              <div className="journey-still">
+              <div className="journey-still" data-mobile-reveal>
                 <Image src={chapter.image} alt="" quality={85} fill sizes="(max-width: 767px) 100vw, 45vw" style={{ objectPosition: chapter.position }} />
               </div>
-              <div className="shell journey-copy">
+              <div className="shell journey-copy" data-mobile-reveal>
                 <p className="eyebrow"><span>{String(index + 1).padStart(2, "0")}</span> {chapter.label}</p>
                 <h3>{chapter.title}</h3>
                 <p>{chapter.description}</p>
