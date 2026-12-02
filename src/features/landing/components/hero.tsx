@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { reservationHref } from "@/shared/config/routes";
 import { LANDING_MEDIA } from "../model/content";
+import { HeroAmbient } from "./hero-ambient";
 
 const mobilePhoto = getImageProps({
   src: LANDING_MEDIA.heroMobile,
@@ -26,6 +27,7 @@ export function Hero() {
         <div className="hero-sunlight" />
         <div className="hero-shade" />
       </div>
+      <HeroAmbient />
       <div className="hero-content shell">
         <div className="hero-intro">
           <p className="eyebrow hero-kicker"><span className="status-dot" /> First departures · 2031</p>
